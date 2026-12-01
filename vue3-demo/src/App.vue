@@ -1,31 +1,29 @@
 <script setup>
-// 1.reactive: 接收一个对象类型的数据，返回一个响应式的对象
-// 问题：如果是简单类型，怎么办
-// import { reactive } from 'vue'
-// const state = reactive({
-//     count: 100
+// const 计算属性 = computed(()=> {
+// return 计算返回的结果
 // })
-// const setCount = () => {
-//     state.count++
-// }
 
-// 2.ref：接收简单类型 或 复杂类型，返回一个响应式的对象
-//  本质：是在原有传入数据的基础上，外层包了一层对象，包成了复杂类型
-//  底层：包成复杂类型之后，再借助 reactive 实现的响应式
-//  注意点：访问数据，需要通过 .value
-// 1.脚本中访问数据，需要通过 .value
-// 2.在template中，.value 不需要加（帮我们扒了一层）
+import { computed, ref } from 'vue'
+// 声明数据
+const list = ref([1, 2, 3, 4, 5, 6, 7, 8])
+// console.log(list);
+// console.log(list.value);
 
-// 推进：以后声明数据，统一用 ref => 统一了编码规范 
-import { ref } from 'vue';
-const count = ref(0)
-// console.log(count.value);
-const setCount = () => {
-    count.value++
+
+
+// 基于List派生一个计算属性，从list中过滤出 > 2
+const computedList = computed(() => {
+    return list.value.filter(item => item > 2)
+})
+
+// 定义一个修改数组的方法
+const addFn = () => {
+    list.value.push(666)
 }
 </script>
 
 <template>
-    <div>{{ count }}</div>
-    <button @click="setCount">+1</button>
+    <div>原始数据{{ list }}</div>
+    <div>计算后的数据:{{ computedList }}</div>
+    <button type="button" @click="addFn">修改</button>
 </template>
