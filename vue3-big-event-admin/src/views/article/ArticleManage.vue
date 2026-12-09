@@ -4,6 +4,7 @@ import { ref } from 'vue';
 import ChannelSelect from './components/ChannelSelect.vue';
 import { artGetListService } from '@/api/article.js';
 import { formatTime } from '@/utils/format.js';
+import ArticleEdit from './components/ArticleEdit.vue';
 const articleList = ref([]) // 文章列表
 const total = ref(0) //总条数
 const loading = ref(false) // loding效果
@@ -64,16 +65,22 @@ const onReset = () => {
     getArticleList()
 }
 
-
+const articleEditRef = ref()
+// 添加逻辑
+const onAddArticle = () => {
+    articleEditRef.value.open({})
+}
 // 编辑逻辑
 const onEditArticle = (row) => {
-    console.log(row);
+    // console.log(row);
+    articleEditRef.value.open(row)
 
 }
 // 删除逻辑
 const onDeleteArticle = (row) => {
     console.log(row);
 }
+
 
 
 const cateId = ref(25043)
@@ -84,7 +91,7 @@ const cateId = ref(25043)
 <template>
     <page-container title="文章管理">
         <template #extra>
-            <el-button type="primary">发布文章</el-button>
+            <el-button type="primary" @click="onAddArticle">发布文章</el-button>
         </template>
 
         <!-- 表单区域 -->
@@ -139,6 +146,9 @@ const cateId = ref(25043)
             :page-sizes="[2, 3, 5, 10]" :background="true" layout=",jumper,total, sizes, prev, pager, next "
             :total="total" @size-change="onSizeChange" @current-change="onCurrentChange"
             style="margin-top:20px;justify-content:flex-end;" />
+
+        <!-- 添加编辑的抽屉 -->
+        <ArticleEdit ref="articleEditRef"></ArticleEdit>
     </page-container>
 </template>
 
