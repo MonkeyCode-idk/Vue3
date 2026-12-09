@@ -20,13 +20,16 @@
 
 // const userStore = useUserStore()
 // const countStore = useCountStore()
-
+import { zhCn } from 'element-plus/es/locales.mjs';
 </script>
 
 <template>
   <div>
     <!-- App.vue 只需要留一个路由出口 router-view即可 -->
-    <router-view></router-view>
+    <el-config-provider :locale="zhCn">
+      <router-view></router-view>
+    </el-config-provider>
+
   </div>
 </template>
 
