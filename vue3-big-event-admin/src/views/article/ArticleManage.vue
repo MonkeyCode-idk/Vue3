@@ -2,7 +2,7 @@
 import { Delete, Edit } from '@element-plus/icons-vue';
 import { ref } from 'vue';
 import ChannelSelect from './components/ChannelSelect.vue';
-import { artGetListService } from '@/api/article.js';
+import { artGetListService, artDelService } from '@/api/article.js';
 import { formatTime } from '@/utils/format.js';
 import ArticleEdit from './components/ArticleEdit.vue';
 const articleList = ref([]) // 文章列表
@@ -77,12 +77,31 @@ const onEditArticle = (row) => {
 
 }
 // 删除逻辑
-const onDeleteArticle = (row) => {
-    console.log(row);
+const onDeleteArticle = async (row) => {
+    console.log(row.id);
+    await ElMessageBox.confirm('你确认要删除该分类么', '温馨提示', {
+        type: 'warning',
+        confirmButtonText: '确认',
+        cancelButtonText: '取消',
+    })
+    await artDelService(row.id)
+    console.log('删除成功');
+    // 重新渲染列表
+    getArticleList()
 }
 
-
-
+// 添加或者编辑 成功的回调
+const onSuccess = (type) => {
+    if (type == 'add') {
+        // 如果是添加，最好渲染最后一页
+        const lastPage = Math.ceil((total.value + 1) / params.value.pagesize)
+        // 更新成最大页码数,再渲染
+        params.value.pagenum = lastPage
+        getArticleList()
+    }
+    // 如果是编辑，直接渲染当前页即可
+    getArticleList()
+}
 const cateId = ref(25043)
 </script>
 
@@ -148,7 +167,7 @@ const cateId = ref(25043)
             style="margin-top:20px;justify-content:flex-end;" />
 
         <!-- 添加编辑的抽屉 -->
-        <ArticleEdit ref="articleEditRef"></ArticleEdit>
+        <ArticleEdit ref="articleEditRef" @success="onSuccess"></ArticleEdit>
     </page-container>
 </template>
 
